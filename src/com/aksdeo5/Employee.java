@@ -5,7 +5,12 @@ public class Employee {
   private int hourlyRate;
 
   public int calculateWage(int extraHours) {
+    logCalculationActivity();
     return baseSalry + (hourlyRate * extraHours);
+  }
+
+  private void logCalculationActivity() {
+    System.out.println("Logged calculation activity.");
   }
 
   public int getBaseSalry() {
@@ -29,4 +34,5 @@ public class Employee {
 
     this.hourlyRate = hourlyRate;
   }
+
 }
