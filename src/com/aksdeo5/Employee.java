@@ -13,6 +13,10 @@ public class Employee {
     return baseSalry + (hourlyRate * extraHours);
   }
 
+  public int calculateWage() {
+    return calculateWage(0);
+  }
+
   private void setBaseSalry(int baseSalry) {
     if (baseSalry <= 0)
       throw new IllegalArgumentException("Base salary cannot be zero or less.");
