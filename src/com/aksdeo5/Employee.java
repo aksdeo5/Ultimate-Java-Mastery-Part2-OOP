@@ -1,12 +1,16 @@
 package com.aksdeo5;
 
 public class Employee {
+  private static int numberOfInstancesCreated;
+
   private int baseSalry;
   private int hourlyRate;
 
   public Employee(int baseSalry, int hourlyRate) {
     setBaseSalry(baseSalry);
     setHourlyRate(hourlyRate);
+
+    numberOfInstancesCreated++;
   }
 
   public Employee(int baseSalry) {
@@ -33,6 +37,10 @@ public class Employee {
       throw new IllegalArgumentException("Hourly rate cannot be zero or less.");
 
     this.hourlyRate = hourlyRate;
+  }
+
+  public static void printNumberOfInstancesCreated() {
+    System.out.println(numberOfInstancesCreated);
   }
 
 }
