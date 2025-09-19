@@ -9,6 +9,10 @@ public class Employee {
     setHourlyRate(hourlyRate);
   }
 
+  public Employee(int baseSalry) {
+    this(baseSalry, 0);
+  }
+
   public int calculateWage(int extraHours) {
     return baseSalry + (hourlyRate * extraHours);
   }
@@ -25,7 +29,7 @@ public class Employee {
   }
 
   private void setHourlyRate(int hourlyRate) {
-    if (hourlyRate <= 0)
+    if (hourlyRate < 0)
       throw new IllegalArgumentException("Hourly rate cannot be zero or less.");
 
     this.hourlyRate = hourlyRate;
