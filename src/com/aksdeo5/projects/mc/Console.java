@@ -20,11 +20,10 @@ public class Console {
   }
 
   public static void printMortgageDetails(Mortgage mortgage) {
-    double installment = mortgage.getMonthlyInstallment();
     System.out.println("MORTGAGE");
     System.out.println("--------");
     System.out.println(String.format("Installment: %s",
-        toCurrencyFormat(installment)));
+        toCurrencyFormat(mortgage.getMonthlyInstallment())));
     System.out.println();
 
     printBalanceSummary(mortgage);
@@ -33,8 +32,7 @@ public class Console {
   private static void printBalanceSummary(Mortgage mortgage) {
     System.out.println("BALANCE SUMMARY");
     System.out.println("---------------");
-    double[] balances = mortgage.getBalances();
-    for (double balance : balances)
+    for (double balance : mortgage.getBalances())
       System.out.println(toCurrencyFormat(balance));
     System.out.println();
   }
