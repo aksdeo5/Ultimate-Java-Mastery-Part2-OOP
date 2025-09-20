@@ -33,10 +33,9 @@ public class Console {
   private static void printBalanceSummary(Mortgage mortgage) {
     System.out.println("BALANCE SUMMARY");
     System.out.println("---------------");
-    for (short i = 1; i <= mortgage.getPeriodInYears() * 12; i++) {
-      double balance = mortgage.getBalance(i);
+    double[] balances = mortgage.getBalances();
+    for (double balance : balances)
       System.out.println(NumberFormat.getCurrencyInstance(Locale.US).format(balance));
-    }
     System.out.println();
   }
 

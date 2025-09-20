@@ -39,4 +39,12 @@ public class Mortgage {
     return periodInYears;
   }
 
+  public double[] getBalances() {
+    double[] balances = new double[periodInYears * 12];
+    for (short installment = 1; installment <= periodInYears * 12; installment++)
+      balances[installment - 1] = getBalance(installment);
+
+    return balances;
+  }
+
 }
