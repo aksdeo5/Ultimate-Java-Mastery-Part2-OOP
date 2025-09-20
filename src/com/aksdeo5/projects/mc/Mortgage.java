@@ -15,7 +15,7 @@ public class Mortgage {
   public double getMonthlyInstallment() {
     final int p = principal; // Principal
     final float r = anualRatePercent / 12 / 100; // Monthly rate (Not percent)
-    final short n = (short) (periodInYears * 12); // Periods in months (Total number of payments)
+    final short n = (short) getTotalNumberOfInstallments(); // Periods in months (Total number of payments)
 
     // Mortgage Payment calculation formula
     double installment = p * ((r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1));
@@ -26,7 +26,7 @@ public class Mortgage {
   public double getBalance(short numberOfInstallmentsPaid) {
     final int p = principal; // Principal
     final float r = anualRatePercent / 12 / 100; // Monthly rate (Not percent)
-    final short n = (short) (periodInYears * 12); // Periods in months (Total number of payments)
+    final short n = (short) getTotalNumberOfInstallments(); // Periods in months (Total number of payments)
     final short i = numberOfInstallmentsPaid;
 
     // Remaining Loan BLance calculation formula
@@ -35,16 +35,16 @@ public class Mortgage {
     return balance;
   }
 
-  public byte getPeriodInYears() {
-    return periodInYears;
-  }
-
   public double[] getBalances() {
-    double[] balances = new double[periodInYears * 12];
-    for (short installment = 1; installment <= periodInYears * 12; installment++)
+    double[] balances = new double[getTotalNumberOfInstallments()];
+    for (short installment = 1; installment <= getTotalNumberOfInstallments(); installment++)
       balances[installment - 1] = getBalance(installment);
 
     return balances;
+  }
+
+  private int getTotalNumberOfInstallments() {
+    return periodInYears * 12;
   }
 
 }
