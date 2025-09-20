@@ -24,7 +24,7 @@ public class Console {
     System.out.println("MORTGAGE");
     System.out.println("--------");
     System.out.println(String.format("Installment: %s",
-        NumberFormat.getCurrencyInstance(Locale.US).format(installment)));
+        toCurrencyFormat(installment)));
     System.out.println();
 
     printBalanceSummary(mortgage);
@@ -35,8 +35,12 @@ public class Console {
     System.out.println("---------------");
     double[] balances = mortgage.getBalances();
     for (double balance : balances)
-      System.out.println(NumberFormat.getCurrencyInstance(Locale.US).format(balance));
+      System.out.println(toCurrencyFormat(balance));
     System.out.println();
+  }
+
+  private static String toCurrencyFormat(double amount) {
+    return NumberFormat.getCurrencyInstance(Locale.US).format(amount);
   }
 
 }
