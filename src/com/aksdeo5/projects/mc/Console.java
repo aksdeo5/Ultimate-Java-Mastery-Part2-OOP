@@ -19,22 +19,22 @@ public class Console {
     return value;
   }
 
-  public static void printMortgageDetails(int principal, float anualRatePercent, byte periodInYears) {
-    double installment = MortgageCalculator.calculateInstallment(principal, anualRatePercent, periodInYears);
+  public static void printMortgageDetails(Mortgage mortgage) {
+    double installment = mortgage.getMonthlyInstallment();
     System.out.println("MORTGAGE");
     System.out.println("--------");
     System.out.println(String.format("Installment: %s",
         NumberFormat.getCurrencyInstance(Locale.US).format(installment)));
     System.out.println();
 
-    Console.printBalanceSummary(principal, anualRatePercent, periodInYears);
+    printBalanceSummary(mortgage);
   }
 
-  public static void printBalanceSummary(int principal, float anualRatePercent, byte periodInYears) {
+  private static void printBalanceSummary(Mortgage mortgage) {
     System.out.println("BALANCE SUMMARY");
     System.out.println("---------------");
-    for (short i = 1; i <= periodInYears * 12; i++) {
-      double balance = MortgageCalculator.calculateBalance(principal, anualRatePercent, periodInYears, i);
+    for (short i = 1; i <= mortgage.getPeriodInYears() * 12; i++) {
+      double balance = mortgage.getBalance(i);
       System.out.println(NumberFormat.getCurrencyInstance(Locale.US).format(balance));
     }
     System.out.println();
