@@ -4,7 +4,6 @@ public class UIControl {
   private boolean isDisabled;
 
   public UIControl(boolean isDisabled) {
-    System.out.println("UIControl");
     this.isDisabled = isDisabled;
   }
 
