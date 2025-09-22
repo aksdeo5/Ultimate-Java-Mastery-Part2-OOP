@@ -1,6 +1,6 @@
 package com.aksdeo5;
 
-public class UIControl {
+public abstract class UIControl {
   private boolean isDisabled;
 
   public void enable() {
@@ -15,6 +15,5 @@ public class UIControl {
     return isDisabled;
   }
 
-  public void render() {
-  }
+  public abstract void render();
 }
