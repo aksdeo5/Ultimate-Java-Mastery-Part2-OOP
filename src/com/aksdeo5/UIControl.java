@@ -3,7 +3,7 @@ package com.aksdeo5;
 public abstract class UIControl {
   private boolean isDisabled;
 
-  public void enable() {
+  public final void enable() {
     isDisabled = false;
   }
 
