@@ -2,17 +2,12 @@ package com.aksdeo5;
 
 public class App {
     public static void main(String[] args) throws Exception {
-        var control = new UIControl(false);
-        var textBox = new TextBox();
+        var point1 = new Point(31, 47);
+        var point2 = new Point(31, 47);
 
-        show(textBox);
-    }
+        System.out.println(point1.equals(point2));
 
-    public static void show(UIControl control) {
-        if (control instanceof TextBox) {
-            var textBox = (TextBox) control;
-            textBox.setText("text");
-        }
-        System.out.println(control);
+        System.out.println(point1.hashCode());
+        System.out.println(point2.hashCode());
     }
 }
