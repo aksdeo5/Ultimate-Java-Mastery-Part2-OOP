@@ -1,0 +1,15 @@
+package com.aksdeo5;
+
+public class TaxReport {
+  private TaxCalculator calculator;
+
+  public TaxReport() {
+    calculator = new TaxCalculator(100_000);
+  }
+
+  public void show() {
+    double tax = calculator.calculateTax();
+    System.out.println(tax);
+  }
+
+}
