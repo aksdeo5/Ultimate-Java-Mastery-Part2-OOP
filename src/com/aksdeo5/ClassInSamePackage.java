@@ -5,6 +5,7 @@ public class ClassInSamePackage {
     System.out.println("Public Method");
   }
 
+  @SuppressWarnings("unused")
   private void privateMethod() {
     System.out.println("Private Method");
   }
