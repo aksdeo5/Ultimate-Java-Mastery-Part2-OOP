@@ -1,13 +1,7 @@
 package com.aksdeo5;
 
-public class TaxCalculator {
-  private int taxableIncome;
+public interface TaxCalculator {
 
-  public TaxCalculator(int taxableIncome) {
-    this.taxableIncome = taxableIncome;
-  }
+  double calculateTax();
 
-  public double calculateTax() {
-    return taxableIncome * 0.4;
-  }
 }
