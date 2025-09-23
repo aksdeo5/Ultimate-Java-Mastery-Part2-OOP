@@ -7,6 +7,10 @@ public class TaxReport {
     this.calculator = calculator;
   }
 
+  public void setCalculator(TaxCalculator calculator) {
+    this.calculator = calculator;
+  }
+
   public void show() {
     double tax = calculator.calculateTax();
     System.out.println(tax);
