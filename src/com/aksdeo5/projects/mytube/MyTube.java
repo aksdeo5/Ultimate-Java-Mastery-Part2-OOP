@@ -8,7 +8,10 @@ public class MyTube {
         video.setTitle("Jennifer's birthday");
         video.setUser(new User("john@domain.com"));
 
-        var processor = new VideoProcessor();
+        VideoEncoder encoder = new XVideoEncoder();
+        VideoDatabase database = new YSqlVideoDatabase();
+        NotificationService notificationService = new ZEmailService();
+        var processor = new VideoProcessor(encoder, database, notificationService);
         processor.process(video);
     }
 
